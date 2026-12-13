@@ -14,10 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Unit tests
-        run: cargo test --release
-      - name: Build server and agent
-        run: cargo build --release --bins
+      - name: Unit tests (server)
+        run: cargo test --release --bin hivec2-server
+      - name: Build server + agent (Windows)
+        if: matrix.os == 'windows-latest'
+        run: cargo build --release --features agent --bins
+      - name: Build server (Unix)
+        if: matrix.os != 'windows-latest'
+        run: cargo build --release --bin hivec2-server
 
   check-ios-engine:
     runs-on: macos-latest
@@ -27,4 +31,4 @@ jobs:
         with:
           targets: aarch64-apple-ios
       - name: Engine check (iOS)
-        run: cargo check --target aarch64-apple-ios
+        run: cargo check --target aarch64-apple-ios --bin hivec2-server

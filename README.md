@@ -64,9 +64,12 @@ Then use the operator console (`hivec2-client`) or the mobile shell from the
 ## Build
 
 ```powershell
-.\build.ps1              # Windows: server + agent
-cargo build --release    # Linux / macOS (server + agent bins)
+.\build.ps1              # Windows: server + agent (--features agent)
+cargo build --release    # Linux / macOS: server only
 ```
+
+The PE agent is Windows-only; on Unix the server still runs and can serve
+pre-built agents generated on a Windows host.
 
 ## Tests
 

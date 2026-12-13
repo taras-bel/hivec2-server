@@ -2,7 +2,16 @@
 name = "hivec2-server"
 version = "1.1.0"
 edition = "2021"
-description = "HiveC2 Teamserver reimplementation in Rust. Authorized testing only."
+description = "HiveC2 teamserver: REST/JWT operator API, HTTP listeners, live agent, BOF and tunnels. Authorized testing only."
+
+[features]
+# The PE agent is Windows-only; build it with `--features agent` on Windows.
+agent = []
+
+[[bin]]
+name = "hivec2-agent"
+path = "src/bin/hivec2-agent.rs"
+required-features = ["agent"]
 
 [dependencies]
 tokio = { version = "1", features = ["full"] }
