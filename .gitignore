@@ -1,0 +1,17 @@
+# Build artifacts
+/target/
+*.exe
+*.obj
+*.pdb
+
+# Local verification harness and artifacts (not published)
+verify.ps1
+verify_cross.ps1
+protocol_ref/
+src/agent/bof_*.c
+seed_state.json
+build_errors.txt
+update_registry_c2.ps1
+list_exe.ps1
+README_ADAPTIXSERVER.md
+adx_state.json
